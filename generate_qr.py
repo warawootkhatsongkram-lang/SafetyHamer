@@ -47,6 +47,7 @@ ITEMS = [
     ("EX-SF-05-TH", "PK33 PHOSPHATE (ไทย)", "EX-SF-05-PK33-PHOSPHATE-TH.pdf"),
     ("EX-SF-07-TH", "AC55 PHOSPHATE (ไทย)", "EX-SF-07-AC55-PHOSPHATE-TH.pdf"),
     ("EX-SF-19", "ARGON (อาร์กอน)",          "EX-SF19-ARGON-WD-TH.pdf"),
+    ("EX-SF-20", "ANTI-SPATTER (สารกันสะเก็ดเชื่อม)", "EX-SF-20-ANTI-SPATTER-WD-TB-TH.pdf"),
 ]
 
 PLACEHOLDER = "https://USERNAME.github.io/REPO"
