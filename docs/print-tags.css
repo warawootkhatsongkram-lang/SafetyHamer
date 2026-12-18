@@ -1,0 +1,80 @@
+/* ปุ่มพิมพ์ใบ Tag QR (ขาว-ดำ / สีสัน) + เลย์เอาต์แผ่นพิมพ์ A4 (4 ใบต่อแผ่น) */
+
+/* ---------- ปุ่มบนหน้าเว็บ ---------- */
+.print-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:18px auto 0;max-width:620px;}
+.print-btn{
+  flex:1 1 220px;max-width:290px;min-height:44px;
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  padding:10px 20px;border-radius:10px;border:2px solid var(--accent);
+  font:inherit;font-size:1rem;font-weight:700;line-height:1.25;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;transition:background-color .15s ease,transform .1s ease,opacity .15s ease;
+}
+.print-btn svg{width:22px;height:22px;flex:none;}
+.print-btn--color{background:var(--accent);color:var(--print-btn-ink,var(--accent-ink));}
+.print-btn--color:hover:not(:disabled){filter:brightness(.93);}
+.print-btn--bw{background:transparent;color:var(--text);border-color:var(--text);}
+.print-btn--bw:hover:not(:disabled){background:var(--bg);}
+.print-btn:active:not(:disabled){transform:translateY(1px);}
+.print-btn:focus-visible{outline:3px solid var(--text);outline-offset:3px;}
+.print-btn:disabled{opacity:.6;cursor:progress;}
+@media (prefers-color-scheme:dark){
+  /* --accent เป็นสีอ่อนในโหมดมืด: ใช้ตัวอักษรเข้มเพื่อให้คอนทราสต์ผ่าน 4.5:1 */
+  .print-btn--color{--print-btn-ink:#1a0207;}
+}
+.print-alert{
+  margin:14px auto 0;max-width:620px;padding:10px 14px;border-radius:10px;text-align:left;
+  background:rgba(200,16,46,.12);border:1px solid var(--accent);color:var(--text);font-size:.95rem;
+}
+.print-alert:empty{display:none;}
+
+/* ---------- แผ่นพิมพ์ (ซ่อนบนหน้าจอ) ---------- */
+#printSheet{display:none;}
+
+@media print{
+  html.sds-printing,html.sds-printing body{margin:0!important;padding:0!important;background:#fff!important;height:auto!important;}
+  html.sds-printing body>*:not(#printSheet){display:none!important;}
+  html.sds-printing #printSheet{display:block;}
+  html.sds-printing #printSheet,html.sds-printing #printSheet *{
+    -webkit-print-color-adjust:exact;print-color-adjust:exact;box-sizing:border-box;
+  }
+  html.sds-printing .ps-page{
+    display:grid;grid-template-columns:95mm 95mm;grid-auto-rows:138mm;gap:4mm;align-content:start;
+    width:194mm;height:280mm;margin:0;padding:0;
+    break-after:page;page-break-after:always;break-inside:avoid;
+  }
+  html.sds-printing .ps-page:last-child{break-after:auto;page-break-after:auto;}
+
+  html.sds-printing .ptag{
+    position:relative;width:95mm;height:138mm;overflow:hidden;border-radius:4mm;
+    font-family:"Segoe UI",Tahoma,sans-serif;break-inside:avoid;background:#fff;color:#000;
+  }
+  html.sds-printing .ptag img{display:block;position:absolute;max-width:none;}
+
+  /* --- สีสัน --- */
+  html.sds-printing .ptag-art{position:absolute;left:0;top:0;width:95mm;height:138mm;display:block;}
+  html.sds-printing .ptag-color .ptag-logo{left:6mm;top:6mm;width:34mm;height:auto;}
+  html.sds-printing .ptag-color .ptag-qr{left:17.5mm;top:50mm;width:60mm;height:60mm;}
+  html.sds-printing .ptag-color .ptag-text{
+    position:absolute;left:3mm;right:3mm;top:113.4mm;height:23.6mm;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  }
+  html.sds-printing .ptag-color .ptag-code{font-weight:800;font-size:6.6mm;line-height:7.6mm;letter-spacing:.2mm;white-space:nowrap;}
+  html.sds-printing .ptag-color .ptag-name{font-weight:600;font-size:3.9mm;line-height:4.9mm;margin-top:.6mm;color:#fff;max-width:87mm;overflow-wrap:anywhere;}
+  html.sds-printing .ptag-color .ptag-scan{font-size:2.8mm;line-height:3.6mm;margin-top:1.2mm;color:#fff;opacity:1;white-space:nowrap;}
+
+  /* --- ขาว-ดำ --- */
+  html.sds-printing .ptag-bw{border:.3mm solid #000;}
+  html.sds-printing .ptag-bw .ptag-logo{left:24.2mm;top:3.6mm;width:46mm;height:auto;}
+  html.sds-printing .ptag-bw .ptag-qr{left:9.2mm;top:26mm;width:76mm;height:76mm;}
+  html.sds-printing .ptag-bw .ptag-text{
+    position:absolute;left:3mm;right:3mm;top:104.5mm;bottom:2.5mm;
+    display:flex;flex-direction:column;align-items:center;text-align:center;
+  }
+  html.sds-printing .ptag-bw .ptag-code{font-weight:800;font-size:6.6mm;line-height:7.6mm;letter-spacing:.2mm;white-space:nowrap;color:#000;}
+  html.sds-printing .ptag-bw .ptag-name{font-weight:600;font-size:3.9mm;line-height:4.9mm;margin-top:.4mm;color:#000;max-width:86mm;overflow-wrap:anywhere;}
+  html.sds-printing .ptag-bw .ptag-sep{width:80mm;height:0;border-top:.3mm dashed #000;margin-top:auto;}
+  html.sds-printing .ptag-bw .ptag-scan{font-size:2.8mm;line-height:3.6mm;margin-top:1.2mm;color:#000;white-space:nowrap;}
+
+  /* QR: แสดงเฉพาะสี่เหลี่ยมจัตุรัสด้านบน (ไม่ครอป/แปลงสี/หมุน) */
+  html.sds-printing .ptag-qr{aspect-ratio:1/1;object-fit:cover;object-position:top;image-rendering:pixelated;background:#fff;}
+}
