@@ -604,6 +604,33 @@
     }
   };
 
+  /* EX-SF-21 DEGREASER — เฟืองครึ่งขวาเปื้อนคราบน้ำมัน ครึ่งซ้ายล้างแล้วเงา มีแนวโฟมคั่น พร้อมแกลลอนน้ำยา */
+  SCENES['EX-SF-21'] = {
+    ground: '#0F4C5C', c1: '#176B7F', c2: '#0C3F4D', c3: '#082D38', band: '#051E26', accent: '#A3E635', ink: '#D9F99D', v: 2,
+    draw: function (k) {
+      var gear = gearPath(782, 258, 176, 138, 12, 0.13);
+      var can = 'M462 236H606Q628 236 628 258V446Q628 470 604 470H464Q440 470 440 446V258Q440 236 462 236Z';
+      return '<defs><linearGradient id="' + k + 'm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F8FAFC"/><stop offset="1" stop-color="#94A3B8"/></linearGradient>' +
+        '<clipPath id="' + k + 'd"><path d="M800 40H980V480H740Q830 380 780 270Q740 170 800 40Z"/></clipPath>' +
+        '<clipPath id="' + k + 'c"><path d="' + can + '"/></clipPath></defs>' +
+        shadow(782, 462, 150, 12, 0.35) + shadow(534, 478, 120, 10, 0.4) +
+        '<path d="' + gear + '" fill="url(#' + k + 'm)"/><circle cx="782" cy="258" r="104" fill="none" stroke="#fff" stroke-width="8" opacity=".8"/>' +
+        '<g clip-path="url(#' + k + 'd)"><path d="' + gear + '" fill="#3F2A14"/><circle cx="782" cy="258" r="104" fill="none" stroke="#6B4A22" stroke-width="8"/>' +
+        '<path d="M880 150Q930 200 900 270" fill="none" stroke="#A16207" stroke-width="14" stroke-linecap="round" opacity=".7"/><circle cx="860" cy="340" r="16" fill="#1C1208"/><circle cx="900" cy="310" r="9" fill="#1C1208"/><circle cx="850" cy="130" r="11" fill="#1C1208"/></g>' +
+        '<circle cx="782" cy="258" r="52" fill="#0C3F4D"/><circle cx="782" cy="258" r="52" fill="none" stroke="#CBD5E1" stroke-width="7"/>' +
+        drop(872, 412, 17, '#3F2A14') + drop(916, 372, 13, '#3F2A14') +
+        bubble(800, 78, 22, '#7DD3FC', '#fff', 0.92) + bubble(780, 116, 28, '#7DD3FC', '#fff', 0.92) + bubble(764, 164, 24, '#7DD3FC', '#fff', 0.92) + bubble(790, 188, 17, '#7DD3FC', '#fff', 0.92) +
+        bubble(806, 326, 26, '#7DD3FC', '#fff', 0.92) + bubble(796, 370, 30, '#7DD3FC', '#fff', 0.92) + bubble(770, 408, 23, '#7DD3FC', '#fff', 0.92) + bubble(808, 414, 17, '#7DD3FC', '#fff', 0.92) +
+        sparkle(668, 170, 34, '#fff', 1) + sparkle(700, 350, 24, '#fff', 0.95) + sparkle(650, 90, 18, '#D9F99D', 0.9) +
+        '<path d="M500 240V208Q500 188 520 188H588Q608 188 608 208V240" fill="none" stroke="#D9F99D" stroke-width="24" stroke-linejoin="round"/>' +
+        '<rect x="450" y="192" width="44" height="48" rx="8" fill="#F97316"/><path d="M464 200V232M480 200V232" stroke="#9A3412" stroke-width="5" opacity=".7"/>' +
+        '<path d="' + can + '" fill="#ECFCCB"/><g clip-path="url(#' + k + 'c)"><path d="M430 300C480 284 520 316 560 300S620 288 640 300V480H430Z" fill="#84CC16"/><rect x="594" y="230" width="40" height="246" fill="#3F6212" opacity=".25"/><rect x="450" y="250" width="14" height="206" rx="7" fill="#fff" opacity=".75"/></g>' +
+        '<rect x="474" y="326" width="122" height="116" rx="12" fill="#fff"/><path d="' + gearPath(535, 374, 32, 24, 8, 0) + '" fill="#0F4C5C"/><circle cx="535" cy="374" r="10" fill="#fff"/>' + sparkle(572, 348, 13, '#84CC16', 1) +
+        '<rect x="496" y="420" width="78" height="9" rx="4.5" fill="#84CC16"/>' +
+        bubble(660, 440, 13, '#7DD3FC', '#fff', 0.3) + bubble(690, 462, 8, '#7DD3FC', '#fff', 0.3) + bubble(460, 140, 12, '#7DD3FC', '#fff', 0.3);
+    }
+  };
+
   /* @SCENES_INSERT@ */
 
   /* ฉากกลางสำหรับรหัสที่ยังไม่มีภาพวาด: ขวดแก้วบนพื้นเหล็กสีเทา */
